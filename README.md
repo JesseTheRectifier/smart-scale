@@ -30,3 +30,5 @@ Send JSON to `MQTT_SETTING_TOPIC` to adjust the scale at runtime:
 - `{"averagingSamples": 10}` – number of HX711 readings averaged per sample
 - `{"zero": true}` – tare using the current raw reading
 - `{"calWeight": 1000}` – calibrate with a known weight (grams) on the scale
+
+The zero point and calibration factor set by `zero` and `calWeight` are saved to the ESP32's flash (Preferences) and restored on boot, so calibration survives power cycles. The values in the sketch are only used until the first calibration is saved. `averagingSamples` is not saved and resets on reboot.
